@@ -62,5 +62,5 @@ torchrun --nproc_per_node=2 benchmark.py --model resnet18 --device_type cpu --ba
 
 ## Output
 
-The script will download the Imagenette dataset automatically on the first run.
+The code t will download the Imagenette dataset automatically on the first run.
 Benchmark results (loading time, computation + communication time) are automatically appended to `benchmark_results.csv`.
