@@ -70,7 +70,7 @@ Le modèle resnet18 contient environ 11,7 millions de paramètres, ce qui le ren
 \subsubsection{Temps de l'entrainement et débit (nb images traités/s) par rapport au nombre de cœur CPU}
 
 \paragraph{} Sur la courbe \ref{fig:cpu_ti_v} ci dessous, on observe le temps de chargement, de calcul et de communication ainsi que le temps total selon le nombre de cœurs (CPU) utilisés.
-On peut voir que le temps de calcul et de communication augmente considérablement en passant de 1 cœur à plusieurs coeurs tandis que le temps de chargement reste plus constant. On pourrait en déduire que le temps de communication prend le dessus. Sur la figure \ref{fig:cpu_th_v}, on observe le débit (image/s) d'images traitées par seconde par rapport au nombre de cœurs (CPU). Le nombre d'images traitées par seconde est très faible, de plus, il est le plus haut pour 1 cœur, chute considérablement et réaugmente par la suite. On peut en déduire que le temps de calcul et communication avec CPU  n'est pas optimal pour ce modèle.
+On peut voir que le temps de calcul et de communication augmente considérablement en passant de 1 cœur à plusieurs cœurs tandis que le temps de chargement reste plus constant. On pourrait en déduire que le temps de communication prend le dessus. Sur la figure \ref{fig:cpu_th_v}, on observe le débit (image/s) d'images traitées par seconde par rapport au nombre de cœurs (CPU). Le nombre d'images traitées par seconde est très faible, de plus, il est le plus haut pour 1 cœur, il chute considérablement et réaugmente par la suite. On peut en déduire que le temps de calcul et communication avec CPU  n'est pas optimal pour ce modèle.
 \begin{figure}[h!]
     \centering
     \makebox[\textwidth][c]{%
@@ -92,7 +92,7 @@ On peut voir que le temps de calcul et de communication augmente considérableme
 \clearpage
 
 \subsubsection{Temps de l'entrainement et débit (nb images traités/s) par rapport au nombre de cœur GPU}
-\paragraph{}Nous voulons maintenant observer le temps d'entrainement et le débit par rapport au nombre de GPU, la première figure \ref{fig:gpu_ti_v} nous montre que cette fois le temps de chargement prend le dessus tandis que le temps de calcul et de communication reste faible. Les courbes restent plutôt constantes. Comme les courbes de temps restent constantes, le débit devrait toujours augmenter avec le nombre de GPUs. On observe que c'est bien le cas sur la figure \ref{fig:gpu_th_v}. Les expérimentations avec ce modèle s'arrêtent ici par manque de materiel mentionné au début du rapport.
+\paragraph{}Nous voulons maintenant observer le temps d'entrainement et le débit par rapport au nombre de GPU, la première figure \ref{fig:gpu_ti_v} nous montre que cette fois le temps de chargement prend le dessus tandis que le temps de calcul et de communication reste faible. Les courbes restent plutôt constantes. Comme les courbes de temps restent constantes, le débit devrait toujours augmenter avec le nombre de GPUs. On observe que c'est bien le cas sur la figure \ref{fig:gpu_th_v}. Le débit est bien plus élevé avec GPU, ce modèle est considérablement meilleur avec GPU. Les expérimentations avec ce modèle s'arrêtent ici par manque de matériel mentionné au début du rapport.
 \begin{figure}[h!]
     \centering
     \makebox[\textwidth][c]{%
@@ -118,7 +118,7 @@ On peut voir que le temps de calcul et de communication augmente considérableme
 \paragraph{}On veut maintenant étudier le modèle \textit{resnet18}, les mesures ont été réaliser en partie avec une taille de batch de 64.
 \subsubsection{Temps de l'entrainement (s) et débit (nb images traités/s) par rapport au nombre de cœur CPU}
 
-\paragraph{}On observe sur la première figure \ref{fig:cpu_ti}, où l'on a entrainé le modèle avec différents nombres de CPU, que le temps augmente également entre l'utilisation d'un cœur à plusieurs cœurs et reste constant par la suite. En revanche, le temps d'entrainement est beaucoup plus bas que celui du modèle vit\_h\_14. Le temps de chargement ici est également beaucoup plus bas et le temps de calcul et de communication prend le dessus. On peut aussi déduire que le temps de communication est assez élevé du fait que le temps de calcul + communication augmente beaucoup à partir du moment où l'on a plusieurs cœurs et donc une communication entre ces derniers. Pour le débit, on obtient une courbe \ref{fig:cpu_th} de même forme que pour le modèle vit\_h\_14 mais avec un débit beaucoup plus élevé. On en déduit alors que le modèle est plus léger, fait moins de calculs.
+\paragraph{}On observe sur la première figure \ref{fig:cpu_ti}, où l'on a entrainé le modèle avec différents nombres de CPU, que le temps augmente également entre l'utilisation d'un cœur à plusieurs cœurs et reste constant par la suite. En revanche, le temps d'entrainement est beaucoup plus bas que celui du modèle vit\_h\_14. Le temps de chargement ici est également beaucoup plus bas et le temps de calcul et de communication prend le dessus. On peut aussi déduire que le temps de communication est assez élevé du fait que le temps de calcul + communication augmente beaucoup à partir du moment où l'on a plusieurs cœurs et donc une communication entre ces derniers. Pour le débit, on obtient une courbe \ref{fig:cpu_th} de même forme que pour le modèle vit\_h\_14 mais avec un débit beaucoup plus élevé. On en déduit alors que le modèle est plus léger, fait moins de calculs et nécessite donc moins de puissance de calcul.
 
 
 \begin{figure}[h!]
@@ -196,7 +196,7 @@ On peut voir que le temps de calcul et de communication augmente considérableme
 
 \section{Conclusion}
 \paragraph{}Malgré les limitations matérielles, j'ai pu quand même expérimenter un peu le modèle vit\_h\_14 et expérimenter pleinement le modèle resnet18. J'ai également pu comparer les résultats des deux modèles.
-\paragraph{}Pour conclure, l'entrainement pour chaque modèle est plus performant avec GPU. De plus, la parallélisation ne vaut le coup que pour les GPUs. Les débits sont strictement croissants par rapport au nombre de GPUs et le nombre optimal de GPU pour le modèle resnet18 est 4. Enfin, on observe bien que le modèle resnet18 est beaucoup plus léger que le modèle vit\_h\_14 avec un temps de chargement et un temps de calcul + communication plus élevés.
+\paragraph{}Pour conclure, l'entrainement pour chaque modèle est plus performant avec GPU. De plus, la parallélisation ne vaut le coup que pour les GPUs, où Les débits sont strictement croissants par rapport au nombre de GPUs et le nombre optimal de GPU pour le modèle resnet18 est 4 pour toutes tailles de batch. Enfin, on observe bien que le modèle resnet18 est beaucoup plus léger que le modèle vit\_h\_14 qui a un temps de chargement et un temps de calcul + communication plus élevés, on pourra alors traiter plus d'images par seconde avec le modèle resnet18 mais surement avec moins de précision qu'avec le modèle vit\_h\_14.
 
 
 \clearpage
