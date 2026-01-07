@@ -56,7 +56,7 @@ def run_benchmark(args):
     if args.device_type == 'gpu':
         torch.cuda.synchronize(device)
 
-    # Mesure computation time (forward + backward)
+    # Mesure computation time 
     steps_to_run = 1
     steps = 0
     comp_time = 0.0
@@ -73,12 +73,12 @@ def run_benchmark(args):
         end_comp = time.time()
         comp_time += end_comp - start_comp
 
-        # Mesure communication time (synchronisation gradients)
+        # Mesure communication time 
         start_comm = time.time()
         optimizer.step()
         if args.device_type == 'gpu':
             torch.cuda.synchronize(device)
-        dist.barrier()  # Synchronisation explicite
+        dist.barrier()  
         end_comm = time.time()
         comm_time += end_comm - start_comm
 
@@ -98,7 +98,6 @@ def main():
     parser.add_argument('--model', type=str, required=True, help='Model name (e.g., resnet18)')
     parser.add_argument('--device_type', type=str, choices=['cpu', 'gpu'], required=True, help='Device type')
     parser.add_argument('--batch_size', type=int, required=True, help='Batch size per device')
-    # num_devices is removed because it's handled by torchrun
     args = parser.parse_args()
     
     run_benchmark(args)

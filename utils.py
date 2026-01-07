@@ -3,21 +3,18 @@ import os
 import csv
 
 def setup_distributed(device_type):
-    #Initialise le groupe de processus distribués
     if device_type == 'gpu':
         backend = 'nccl'
     else:
         backend = 'gloo'
     
-    # Initialize process group using environment variables set by torchrun
     dist.init_process_group(backend=backend, init_method='env://')
 
 def cleanup_distributed():
-    #Détruit le groupe de processus
     dist.destroy_process_group()
 
 def save_results(csv_file, args, world_size, loading_time, comp_time, comm_time, comp_comm_time):
-    #auvegarde les résultats dans un fichier CSV.
+    #Sauvegarde les résultats dans un fichier CSV.
     file_exists = os.path.isfile(csv_file)
 
     with open(csv_file, 'a', newline='') as f:
